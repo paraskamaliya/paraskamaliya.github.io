@@ -1,0 +1,38 @@
+.introduction {
+  height: 100vh;
+  width: 100vw;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--dark);
+  z-index: 99;
+}
+
+.introduction svg {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: calc(100% + 300px);
+  fill: var(--dark);
+}
+
+.introduction p {
+  display: flex;
+  color: var(--white);
+  font-size: clamp(28px, 8vw, 42px);
+  align-items: center;
+  position: absolute;
+  z-index: 1;
+}
+
+.introduction p span {
+  display: block;
+  width: 10px;
+  height: 10px;
+  background-color: var(--white);
+  border-radius: 50%;
+  margin-right: 10px;
+}

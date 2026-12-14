@@ -1,0 +1,46 @@
+.page {
+  min-height: 100vh;
+}
+
+.curve {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.curve svg {
+  position: fixed;
+  width: 100vw;
+  height: calc(100vh + 600px);
+  left: 0;
+  top: -300px;
+  fill: var(--dark);
+  pointer-events: none;
+}
+
+.background {
+  background-color: var(--dark);
+}
+
+.route {
+  position: absolute;
+  left: 50%;
+  top: 47.5%;
+  transform: translateX(-50%);
+  color: var(--white);
+  font-size: clamp(28px, 6vw, 46px);
+  z-index: 51;
+  display: flex;
+  align-items: center;
+}
+
+.route::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background-color: var(--white);
+  border-radius: 50%;
+  margin-right: 14px;
+  display: inline-block;
+}

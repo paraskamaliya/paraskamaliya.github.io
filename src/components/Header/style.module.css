@@ -1,0 +1,175 @@
+.header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 35px 40px;
+  z-index: 10;
+  color: var(--white);
+  mix-blend-mode: difference;
+  font-size: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.copyright {
+  margin-right: 8px;
+}
+
+.name {
+  display: flex;
+  position: relative;
+  transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.name p {
+  margin-right: 5px;
+  transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.logo:hover .codeBy {
+  transform: translateX(-100%) rotate(0.001deg);
+  opacity: 0;
+}
+
+.codeBy {
+  transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.4s linear !important;
+}
+
+.logo:hover .firstName,
+.logo:hover .lastName {
+  transform: translateX(-65px) rotate(0.001deg);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.el {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  padding: 15px;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.indicator {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  top: 45px;
+  border-radius: 50%;
+  background-color: currentColor;
+  transform: scale(0);
+  transition: transform 0.2s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.el:hover .indicator {
+  transform: scale(1);
+}
+
+.burgerWrapper {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 40;
+  transform: scale(0);
+}
+
+.burger {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: var(--dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.bounds,
+.bounds::after,
+.bounds::before {
+  content: "";
+  display: block;
+  width: 40%;
+  height: 1px;
+  background-color: var(--white);
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.bounds {
+  background: none;
+}
+
+.bounds::before {
+  top: -4px;
+}
+
+.bounds::after {
+  top: 3px;
+}
+
+.burgerActive::before {
+  transform: rotate(45deg) translateY(4px);
+  top: 0;
+}
+
+.burgerActive::after {
+  transform: rotate(-45deg) translateY(-4px);
+  top: -1px;
+}
+
+@media (max-width: 768px) {
+  .nav {
+    display: none;
+  }
+  .burgerWrapper {
+    transform: scale(1) !important;
+  }
+  .burger {
+    width: 64px;
+    height: 64px;
+  }
+  .header {
+    padding: 25px 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header {
+    font-size: 14px;
+  }
+  .burgerWrapper {
+    top: 14px;
+    right: 14px;
+  }
+}
+
+.paletteButton {
+  margin-left: 8px;
+  padding: 6px 12px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.paletteButton:hover {
+  opacity: 1;
+}

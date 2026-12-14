@@ -1,0 +1,202 @@
+.main {
+  background-color: var(--white);
+}
+
+.hero {
+  padding: clamp(160px, 22vw, 250px) 0 60px;
+  border-bottom: 1px solid var(--border);
+  margin: 0 var(--px) 100px;
+  max-width: 1400px;
+}
+
+.hero h1 {
+  font-size: clamp(36px, 4.8vw, 88px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.tagline {
+  margin-top: 60px;
+  color: var(--gray);
+  font-weight: 300;
+}
+
+.intro {
+  display: flex;
+  gap: 100px;
+  padding: 0 var(--px) 150px;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+
+.introText {
+  flex: 1.2;
+}
+
+.introText p:first-of-type {
+  font-size: clamp(20px, 2.4vw, 30px);
+  line-height: 1.4;
+  font-weight: 300;
+}
+
+.introSmall {
+  margin-top: 40px;
+  font-size: 17px;
+  line-height: 1.6;
+  font-weight: 300;
+  max-width: 400px;
+}
+
+.stickyImageWrapper {
+  flex: 1;
+}
+
+.stickyImage {
+  position: sticky;
+  top: 100px;
+  overflow: hidden;
+}
+
+.stickyImage img {
+  width: 100%;
+  max-width: 450px;
+}
+
+.services {
+  padding: 0 var(--px) 150px;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+
+.services h2 {
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--gray);
+  margin-bottom: 60px;
+}
+
+.serviceRow {
+  display: grid;
+  grid-template-columns: 100px 1fr 1.5fr;
+  gap: 40px;
+  align-items: start;
+  padding: 60px 0;
+  border-top: 1px solid var(--border);
+}
+
+.serviceNumber {
+  color: var(--gray);
+  font-size: 15px;
+}
+
+.serviceRow h3 {
+  font-size: clamp(28px, 3.4vw, 44px);
+  font-weight: 400;
+}
+
+.serviceText {
+  font-weight: 300;
+  line-height: 1.6;
+  max-width: 480px;
+}
+
+.journey {
+  display: flex;
+  gap: 100px;
+  padding: 0 var(--px) 200px;
+  align-items: flex-start;
+  max-width: 1800px;
+  margin: 0 auto;
+}
+
+.journeyTitle {
+  flex-shrink: 0;
+}
+
+.journeyTitle h2 {
+  font-size: clamp(30px, 3.5vw, 68px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.timeline {
+  list-style: none;
+  flex: 1;
+  border-bottom: 1px solid var(--border);
+}
+
+.timelineItem {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 32px;
+  padding: 36px 0;
+  border-top: 1px solid var(--border);
+}
+
+.when {
+  color: var(--gray);
+  font-size: 15px;
+  padding-top: 6px;
+}
+
+.timelineItem h3 {
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+
+.timelineItem div p {
+  font-weight: 300;
+  line-height: 1.6;
+  max-width: 520px;
+}
+
+@media (max-width: 1024px) {
+  .hero {
+    margin-bottom: 60px;
+  }
+  .intro {
+    flex-direction: column;
+    gap: 60px;
+    padding-bottom: 100px;
+  }
+  .stickyImage {
+    position: static;
+  }
+  .stickyImage img {
+    max-width: 100%;
+  }
+  .serviceRow {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 40px 0;
+  }
+  .journey {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+    padding-bottom: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tagline {
+    margin-top: 40px;
+    font-size: 14px;
+  }
+  .introSmall {
+    font-size: 15px;
+    margin-top: 30px;
+  }
+  .services h2 {
+    font-size: 18px;
+    margin-bottom: 40px;
+  }
+  .serviceText {
+    font-size: 15px;
+  }
+  .timelineItem {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}

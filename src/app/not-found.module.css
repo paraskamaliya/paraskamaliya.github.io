@@ -1,0 +1,33 @@
+.main {
+  min-height: 100vh;
+  background-color: var(--dark-2);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 0 var(--px);
+}
+
+.code {
+  font-size: clamp(120px, 22vw, 300px);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--white);
+}
+
+.line {
+  font-size: clamp(18px, 2.4vw, 26px);
+  color: var(--gray-invert);
+}
+
+.button {
+  margin-top: 30px;
+  color: var(--white);
+  border-color: var(--border-light);
+}

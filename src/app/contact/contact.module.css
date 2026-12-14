@@ -1,0 +1,236 @@
+.main {
+  background-color: var(--dark-2);
+  color: var(--white);
+  min-height: 100vh;
+}
+
+.container {
+  padding: clamp(140px, 20vw, 200px) var(--px) 50px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 60px;
+}
+
+.heroTitle {
+  position: relative;
+}
+
+.avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.heroTitle h1 {
+  font-size: clamp(32px, 4.8vw, 86px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.arrow {
+  width: 36px;
+  height: 36px;
+  margin-bottom: 10px;
+}
+
+.content {
+  display: flex;
+  gap: 120px;
+}
+
+.form {
+  flex: 2;
+  position: relative;
+}
+
+.field {
+  border-top: 1px solid var(--border-light);
+  padding: 40px 0;
+  display: flex;
+  gap: 30px;
+}
+
+.fieldNumber {
+  color: var(--gray-invert);
+  font-size: 14px;
+  padding-top: 4px;
+  min-width: 30px;
+}
+
+.field label {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  font-size: clamp(18px, 2vw, 24px);
+}
+
+.field input,
+.field textarea {
+  background: none;
+  border: none;
+  outline: 2px solid transparent;
+  outline-offset: 6px;
+  border-radius: 2px;
+  color: var(--white);
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 300;
+  resize: vertical;
+  transition: outline-color 0.2s;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline-color: var(--accent);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--gray-invert);
+  opacity: 0.6;
+}
+
+.submitWrapper {
+  display: flex;
+  justify-content: flex-end;
+  position: relative;
+  border-top: 1px solid var(--border-light);
+}
+
+.submit {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background-color: var(--blue);
+  border: none;
+  color: var(--white);
+  margin-top: -90px;
+  margin-right: 40px;
+}
+
+.submit p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+}
+
+.details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding-top: 40px;
+}
+
+.detailBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detailBlock h3 {
+  color: var(--gray-invert);
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.detailBlock p,
+.detailBlock a {
+  font-weight: 300;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.footer {
+  display: flex;
+  gap: 60px;
+  margin-top: 150px;
+}
+
+.footer span {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer h3 {
+  color: var(--gray-invert);
+  font-size: 11px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.footer p {
+  font-weight: 300;
+  font-size: 14px;
+}
+
+@media (max-width: 1024px) {
+  .content {
+    flex-direction: column;
+    gap: 60px;
+  }
+  .submit {
+    width: 140px;
+    height: 140px;
+    margin-top: -70px;
+    margin-right: 0;
+  }
+  .footer {
+    margin-top: 100px;
+    flex-wrap: wrap;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .avatar {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 20px;
+  }
+  .arrow {
+    display: none;
+  }
+  .field {
+    padding: 28px 0;
+    gap: 16px;
+  }
+  .field input,
+  .field textarea {
+    font-size: 16px;
+  }
+  .submit {
+    width: 120px;
+    height: 120px;
+    margin-top: -60px;
+  }
+  .submit p {
+    font-size: 14px;
+  }
+  .details {
+    gap: 30px;
+  }
+  .footer {
+    margin-top: 80px;
+  }
+}

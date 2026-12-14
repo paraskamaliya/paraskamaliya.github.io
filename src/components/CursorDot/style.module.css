@@ -1,0 +1,19 @@
+.dot {
+  position: fixed;
+  top: -20px;
+  left: -20px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 95;
+  mix-blend-mode: difference;
+}
+
+@media (hover: none) {
+  .dot {
+    display: none;
+  }
+}
