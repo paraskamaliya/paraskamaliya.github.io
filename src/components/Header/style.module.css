@@ -173,3 +173,20 @@
 .paletteButton:hover {
   opacity: 1;
 }
+
+.home {
+  composes: header;
+  padding: 0 3vw;
+  height: clamp(66px, 4.4vw, 98px);
+  color: #0c0b09;
+  mix-blend-mode: normal;
+  font-weight: 540;
+  font-size: clamp(16px, 1.45vw, 28px);
+  letter-spacing: -.035em;
+}
+
+@media (max-width: 768px) {
+  .home { height: 88px; }
+  .home + .burgerWrapper { top: 16px; right: 3vw; }
+  .home + .burgerWrapper .burger { width: 56px; height: 56px; }
+}

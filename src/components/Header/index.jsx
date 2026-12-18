@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import Magnetic from "@/components/Magnetic";
@@ -9,6 +10,7 @@ import { FIRST_NAME, LAST_NAME } from "@/data/site";
 import styles from "./style.module.css";
 
 export default function Header() {
+  const home = usePathname() === "/";
   const [isActive, setIsActive] = useState(false);
   const [showBurger, setShowBurger] = useState(false);
   const [isMac, setIsMac] = useState(false);
@@ -33,15 +35,17 @@ export default function Header() {
 
   return (
     <>
-      <header className={styles.header}>
+      <header className={home ? styles.home : styles.header}>
         <Magnetic>
           <Link href="/" className={styles.logo}>
             <p className={styles.copyright}>©</p>
-            <div className={styles.name}>
-              <p className={styles.codeBy}>Code by</p>
-              <p className={styles.firstName}>{FIRST_NAME}</p>
-              <p className={styles.lastName}>{LAST_NAME}</p>
-            </div>
+            {home ? <span>{FIRST_NAME} {LAST_NAME}</span> : (
+              <div className={styles.name}>
+                <p className={styles.codeBy}>Code by</p>
+                <p className={styles.firstName}>{FIRST_NAME}</p>
+                <p className={styles.lastName}>{LAST_NAME}</p>
+              </div>
+            )}
           </Link>
         </Magnetic>
         <nav className={styles.nav}>
