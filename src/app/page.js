@@ -23,7 +23,7 @@ export default function Home() {
   return (
     <main>
       <AnimatePresence mode="wait">{isLoading && <Preloader />}</AnimatePresence>
-      <Landing />
+      <Landing entering={isLoading} />
       <Description />
       <Projects />
       <GitHubActivity />
