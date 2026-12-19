@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Magnetic from "@/components/Magnetic";
 import { SITE_NAME, LOCATION } from "@/data/site";
 import styles from "./style.module.css";
 export default function Landing() {
@@ -18,10 +19,14 @@ export default function Landing() {
         agents and APIs behind it.
       </p>
       <div className={styles.actions}>
-        <Link href="/work/">
-          View selected work <span aria-hidden="true">↗</span>
-        </Link>
-        <Link href="/contact/">Contact me</Link>
+        <Magnetic>
+          <Link href="/work/">
+            View selected work <span aria-hidden="true">↗</span>
+          </Link>
+        </Magnetic>
+        <Magnetic>
+          <Link href="/contact/">Contact me</Link>
+        </Magnetic>
       </div>
     </section>
   );

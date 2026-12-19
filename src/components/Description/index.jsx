@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Rounded from "@/components/Rounded";
 import styles from "./style.module.css";
 export default function Description() {
   return (
@@ -14,9 +14,9 @@ export default function Description() {
             builder: live in-browser previews, multi-model agent pipelines and
             one-click deploys.
           </p>
-          <Link href="/about/" className={styles.aboutLink}>
-            About me ↗
-          </Link>
+          <Rounded href="/about/" borderless className={styles.button}>
+            About me
+          </Rounded>
         </div>
       </div>
     </section>

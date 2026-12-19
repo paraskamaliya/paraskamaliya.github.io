@@ -10,13 +10,13 @@
   padding: 15px 60px;
 }
 
-.roundedButton p {
+.label {
   position: relative;
   z-index: 1;
   transition: color 0.4s linear;
 }
 
-.roundedButton:hover p {
+.roundedButton:hover .label {
   color: var(--white);
 }
 
@@ -32,4 +32,11 @@
   .roundedButton {
     padding: 12px 36px;
   }
+}
+
+.roundedButton.borderless {
+  border: 0;
+}
+.circle {
+  pointer-events: none;
 }

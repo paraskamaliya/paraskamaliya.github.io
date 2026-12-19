@@ -104,7 +104,10 @@ export default function Contact() {
               Let&apos;s <span className="serif">talk</span>
             </h1>
             <p className={styles.emailAlternative}>
-              Prefer email? <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              Prefer email?{" "}
+              <Magnetic>
+                <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              </Magnetic>
             </p>
           </div>
           <svg
@@ -161,9 +164,11 @@ export default function Contact() {
                 </div>
               ))}
               <div className={styles.submitWrapper}>
-                <button type="submit" className={styles.submit}>
-                  Prepare email draft ↗
-                </button>
+                <Magnetic>
+                  <button type="submit" className={styles.submit}>
+                    Prepare email draft ↗
+                  </button>
+                </Magnetic>
               </div>
               <p className={styles.formHint}>
                 Opens your email app. You review and send the message there.

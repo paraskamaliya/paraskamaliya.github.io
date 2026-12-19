@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Magnetic from "@/components/Magnetic";
 import { notFound } from "next/navigation";
 import projects from "@/data/projects";
 import styles from "../work.module.css";
@@ -18,7 +19,9 @@ export default function Project({ params }) {
   if (!p) notFound();
   return (
     <main className={styles.caseStudy}>
-      <Link href="/work/">← All work</Link>
+      <Magnetic>
+        <Link href="/work/">← All work</Link>
+      </Magnetic>
       <header>
         <p>
           {p.type} · {p.year}
@@ -47,14 +50,18 @@ export default function Project({ params }) {
       <p className={styles.note}>{p.note}</p>
       {p.source && (
         <p>
-          <a href={p.source} target="_blank" rel="noreferrer">
-            Explore the source on GitHub ↗
-          </a>
+          <Magnetic>
+            <a href={p.source} target="_blank" rel="noreferrer">
+              Explore the source on GitHub ↗
+            </a>
+          </Magnetic>
         </p>
       )}
       <footer>
         <h2>Want to discuss the work?</h2>
-        <Link href="/contact/">Get in touch ↗</Link>
+        <Magnetic>
+          <Link href="/contact/">Get in touch ↗</Link>
+        </Magnetic>
       </footer>
     </main>
   );

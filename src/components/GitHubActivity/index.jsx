@@ -1,3 +1,4 @@
+import Magnetic from "@/components/Magnetic";
 import { GITHUB_USERNAME } from "@/data/site";
 import styles from "./style.module.css";
 const repos = [
@@ -25,12 +26,14 @@ export default function GitHubActivity() {
       <div className={styles.inner}>
         <div className={styles.head}>
           <h2 className={styles.title}>Selected public repositories</h2>
-          <a
-            className={styles.profile}
-            href={"https://github.com/" + GITHUB_USERNAME}
-          >
-            GitHub profile ↗
-          </a>
+          <Magnetic>
+            <a
+              className={styles.profile}
+              href={"https://github.com/" + GITHUB_USERNAME}
+            >
+              GitHub profile ↗
+            </a>
+          </Magnetic>
         </div>
         <ul className={styles.repos}>
           {repos.map((r) => (

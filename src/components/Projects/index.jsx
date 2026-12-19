@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Magnetic from "@/components/Magnetic";
 import projects from "@/data/projects";
 import styles from "./style.module.css";
 export default function Projects() {
@@ -29,9 +30,11 @@ export default function Projects() {
           </Link>
         ))}
       </div>
-      <Link className={styles.moreWork} href="/work/">
-        All selected work <span aria-hidden="true">↗</span>
-      </Link>
+      <Magnetic>
+        <Link className={styles.moreWork} href="/work/">
+          All selected work <span aria-hidden="true">↗</span>
+        </Link>
+      </Magnetic>
     </section>
   );
 }
