@@ -6,7 +6,8 @@ Built with Next.js 14 (static export), Framer Motion, GSAP and Lenis, styled wit
 
 ## Features
 
-- **Building in public:** my latest GitHub repos, commits and contribution calendar, fetched at build time ([scripts/fetch-github.mjs](scripts/fetch-github.mjs)) and refreshed by a daily scheduled rebuild.
+- **Selected work:** linked project overviews, clearly labeled employment and personal work, plus curated public repositories.
+- **Contact:** accessible fields validate locally and prepare an email draft. Visitors send it through their email app; the static website does not deliver messages.
 - **Command palette:** press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> anywhere to jump between pages, copy my email or open my profiles.
 - Smooth scrolling, page transitions and scroll-driven animations, all of which respect `prefers-reduced-motion`.
 
@@ -18,7 +19,7 @@ npm run dev     # http://localhost:3000
 npm run build   # static site in ./out
 ```
 
-To see the contribution calendar locally, copy `.env.example` to `.env.local` and add a GitHub token. Without one, the section still shows recent repos.
+No token is needed for the curated repository section. The existing build-time GitHub fetch remains available for future use but is not rendered on the homepage.
 
 ## Deploy
 
@@ -30,6 +31,8 @@ Every push to `main` builds and deploys via [.github/workflows/deploy.yml](.gith
 | --- | --- |
 | Name, role, location, email, socials, site URL | `src/data/site.js` |
 | Projects | `src/data/projects.js` |
+| Project detail pages | `src/app/work/[slug]/page.js` |
+| Public repository selection | `src/components/GitHubActivity/index.jsx` |
 | Photos | `public/images/portrait.jpg`, `public/images/avatar.jpg` |
 | Link-preview image | `public/og-image.png` |
 | About page text | `src/app/about/page.js` |

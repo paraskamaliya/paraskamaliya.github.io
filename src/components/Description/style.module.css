@@ -87,3 +87,22 @@
     font-size: 14px;
   }
 }
+
+.description {
+  padding-top: 72px;
+  padding-bottom: 24px;
+}
+.body > div {
+  flex: 1;
+}
+.body > div p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+.aboutLink {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 12px 0;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}

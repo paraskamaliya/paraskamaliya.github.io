@@ -41,7 +41,9 @@
 }
 
 .codeBy {
-  transition: transform 0.5s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.4s linear !important;
+  transition:
+    transform 0.5s cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 0.4s linear !important;
 }
 
 .logo:hover .firstName,
@@ -172,4 +174,10 @@
 
 .paletteButton:hover {
   opacity: 1;
+}
+
+.bounds::before,
+.bounds::after {
+  width: 100%;
+  height: 2px;
 }

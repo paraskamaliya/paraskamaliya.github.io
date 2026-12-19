@@ -102,7 +102,7 @@
 .field input::placeholder,
 .field textarea::placeholder {
   color: var(--gray-invert);
-  opacity: 0.6;
+  opacity: 1;
 }
 
 .submitWrapper {
@@ -233,4 +233,53 @@
   .footer {
     margin-top: 80px;
   }
+}
+
+.emailAlternative {
+  font-size: 16px;
+  line-height: 1.6;
+  margin-top: 24px;
+  overflow-wrap: anywhere;
+}
+.emailAlternative a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.field {
+  padding: 24px 0;
+}
+.field label {
+  min-width: 0;
+}
+.field input,
+.field textarea {
+  width: 100%;
+}
+.submitWrapper {
+  justify-content: flex-start;
+  padding-top: 24px;
+}
+.submit {
+  width: auto;
+  height: auto;
+  min-height: 48px;
+  padding: 16px 24px;
+  margin: 0;
+  border-radius: 32px;
+  background: #a84a26;
+  font-size: 16px;
+}
+.error {
+  color: #ffbda8;
+  font-size: 15px;
+}
+.formHint,
+.status {
+  font-size: 15px;
+  line-height: 1.6;
+  margin-top: 16px;
+  max-width: 640px;
+}
+.formHint {
+  color: var(--gray-invert);
 }

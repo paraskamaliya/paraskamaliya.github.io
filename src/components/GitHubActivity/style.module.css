@@ -76,10 +76,18 @@
   background: var(--border);
 }
 
-.day[data-level="1"] { background: color-mix(in srgb, var(--accent) 30%, var(--white)); }
-.day[data-level="2"] { background: color-mix(in srgb, var(--accent) 55%, var(--white)); }
-.day[data-level="3"] { background: color-mix(in srgb, var(--accent) 80%, var(--white)); }
-.day[data-level="4"] { background: var(--accent); }
+.day[data-level="1"] {
+  background: color-mix(in srgb, var(--accent) 30%, var(--white));
+}
+.day[data-level="2"] {
+  background: color-mix(in srgb, var(--accent) 55%, var(--white));
+}
+.day[data-level="3"] {
+  background: color-mix(in srgb, var(--accent) 80%, var(--white));
+}
+.day[data-level="4"] {
+  background: var(--accent);
+}
 
 .repos {
   list-style: none;
@@ -166,8 +174,12 @@
 }
 
 @keyframes shimmer {
-  from { background-position: 200% 0; }
-  to { background-position: -200% 0; }
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
 }
 
 @media (max-width: 768px) {
@@ -183,4 +195,15 @@
   .repos li:nth-child(even) .repo {
     padding-left: 0;
   }
+}
+
+.section {
+  padding: 72px var(--px);
+}
+.repo:hover {
+  opacity: 1;
+}
+.repo:hover h3 {
+  text-decoration: underline;
+  text-underline-offset: 5px;
 }
