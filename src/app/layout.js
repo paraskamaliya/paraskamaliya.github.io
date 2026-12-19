@@ -3,7 +3,6 @@ import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import Header from "@/components/Header";
 import PageTransition from "@/components/PageTransition";
-import CursorDot from "@/components/CursorDot";
 import CommandPalette from "@/components/CommandPalette";
 import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION } from "@/data/site";
 
@@ -48,7 +47,6 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body className={`${font.className} ${serif.variable}`}>
         <SmoothScroll />
-        <CursorDot />
         <Header />
         <PageTransition>{children}</PageTransition>
         <CommandPalette />
