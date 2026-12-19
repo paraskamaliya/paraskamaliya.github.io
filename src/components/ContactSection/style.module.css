@@ -78,7 +78,7 @@
   border: none;
 }
 
-.button p {
+.button > span:first-child {
   margin: 0;
   font-size: 16px;
   font-weight: 300;
@@ -100,7 +100,7 @@
   border: 1px solid var(--border-light);
 }
 
-.pill p {
+.pill > span:first-child {
   position: relative;
   z-index: 1;
   margin: 0;
@@ -190,14 +190,14 @@
     width: 140px;
     height: 140px;
   }
-  .button p {
+  .button > span:first-child {
     font-size: 14px;
   }
   .pill {
     padding: 18px 24px;
     width: 100%;
   }
-  .pill p {
+  .pill > span:first-child {
     font-size: 14px;
   }
   .nav {

@@ -1,142 +1,66 @@
 .landing {
-  position: relative;
-  display: flex;
-  height: 100vh;
-  overflow: hidden;
-  background-color: #211d1a;
-}
-
-.heroBackground {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(160deg, #2f2925 0%, #262019 55%, #1a1815 100%);
-}
-
-.sliderContainer {
-  position: absolute;
-  top: calc(100vh - clamp(190px, 42vw, 320px));
-  z-index: 2;
-}
-
-.slider {
-  position: relative;
-  white-space: nowrap;
-  display: flex;
-}
-
-.slider p {
-  position: relative;
-  margin: 0;
+  padding: 160px var(--px) 80px;
+  background: linear-gradient(160deg, #2f2925, #211d1a);
   color: var(--white);
-  font-size: clamp(100px, 19vw, 230px);
-  font-weight: 500;
-  padding-right: 50px;
 }
-
-.slider p:nth-of-type(2) {
-  position: absolute;
-  left: 100%;
-  top: 0;
-}
-
-.locationPill {
-  position: absolute;
-  bottom: calc(100vh - clamp(190px, 42vw, 320px) + 40px);
-  left: var(--px);
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border: 1px solid var(--border-light);
-  color: var(--white);
-  padding: 14px 24px;
-  border-radius: 32px;
-  font-size: 14px;
-  letter-spacing: 0.02em;
-  backdrop-filter: blur(4px);
-}
-
-.pulse {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: var(--accent);
-  animation: pulse 2s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(198, 90, 51, 0.5);
-  }
-  50% {
-    box-shadow: 0 0 0 7px rgba(198, 90, 51, 0);
-  }
-}
-
-.description {
-  position: absolute;
-  top: 30%;
-  right: var(--px);
-  z-index: 3;
-  color: var(--white);
-  font-size: clamp(18px, 2vw, 26px);
-  font-weight: 300;
-  text-align: right;
-}
-
-.description p {
-  margin: 4px 0;
-}
-
-.description .serif {
-  font-size: 1.08em;
-}
-
-.index {
-  font-size: 13px;
+.location {
   color: var(--gray-invert);
-  letter-spacing: 0.1em;
-  margin-bottom: 14px !important;
+  margin-bottom: 28px;
+  font-size: 14px;
 }
-
-.arrow {
-  width: 26px;
-  height: 26px;
-  margin-top: 18px;
-  margin-left: auto;
+.landing h1 {
+  font-weight: 400;
+  font-size: 24px;
 }
-
-.outline {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--white);
+.landing h1 span {
+  display: block;
+  margin-top: 24px;
+  font-size: clamp(44px, 6vw, 88px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
 }
-
-@media (max-width: 768px) {
-  .locationPill {
-    padding: 10px 16px;
-    font-size: 12px;
-    gap: 8px;
-    bottom: auto;
-    top: 18%;
-  }
-  .description {
-    top: auto;
-    bottom: clamp(210px, 48vw, 270px);
-    right: 6%;
-  }
-  .arrow {
-    width: 22px;
-    height: 22px;
-    margin-top: 10px;
-  }
-  .outline {
-    -webkit-text-stroke-width: 1px;
-  }
+.summary {
+  font-size: 20px;
+  line-height: 1.6;
+  max-width: 640px;
+  margin: 28px 0;
 }
-
-@media (max-width: 480px) {
-  .slider p {
-    font-size: clamp(110px, 37vw, 150px);
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.actions a {
+  padding: 16px 24px;
+  border: 1px solid var(--border-light);
+  border-radius: 40px;
+  min-height: 48px;
+}
+.actions a:first-child {
+  background: #a84a26;
+  border-color: #a84a26;
+}
+.actions a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+@media (max-width: 600px) {
+  .landing {
+    padding: 120px 24px 48px;
+  }
+  .landing h1 {
+    font-size: 20px;
+  }
+  .landing h1 span {
+    font-size: 44px;
+  }
+  .summary {
+    font-size: 17px;
+  }
+  .actions {
+    gap: 12px;
+  }
+  .actions a {
+    padding: 14px 18px;
   }
 }

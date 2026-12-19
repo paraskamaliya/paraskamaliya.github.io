@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import Link from "next/link";
+
 import { motion, useScroll, useTransform } from "framer-motion";
 import Rounded from "@/components/Rounded";
 import Magnetic from "@/components/Magnetic";
@@ -29,29 +29,37 @@ export default function ContactSection() {
           </span>
           <h2 className="serif">together</h2>
           <motion.div style={{ rotate }} className={styles.arrow}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            >
               <path d="M7 7l10 10M17 7v10H7" />
             </svg>
           </motion.div>
           <div className={styles.buttonContainer}>
-            <Link href="/contact">
-              <Rounded backgroundColor="#a84a26" className={styles.button}>
-                <p>Get in touch</p>
-              </Rounded>
-            </Link>
+            <Rounded
+              href="/contact/"
+              backgroundColor="#a84a26"
+              className={styles.button}
+            >
+              Get in touch
+            </Rounded>
           </div>
         </div>
         <div className={styles.nav}>
-          <a href={`mailto:${EMAIL}`}>
-            <Rounded className={styles.pill}>
-              <p>{EMAIL}</p>
-            </Rounded>
-          </a>
-          <a href={LINKEDIN_URL} target="_blank" rel="noreferrer">
-            <Rounded className={styles.pill}>
-              <p>LinkedIn</p>
-            </Rounded>
-          </a>
+          <Rounded href={`mailto:${EMAIL}`} className={styles.pill}>
+            {EMAIL}
+          </Rounded>
+          <Rounded
+            href={LINKEDIN_URL}
+            target="_blank"
+            rel="noreferrer"
+            className={styles.pill}
+          >
+            LinkedIn
+          </Rounded>
         </div>
         <div className={styles.info}>
           <div>

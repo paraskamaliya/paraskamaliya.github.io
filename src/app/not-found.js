@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Rounded from "@/components/Rounded";
 import styles from "./not-found.module.css";
 
@@ -9,11 +8,9 @@ export default function NotFound() {
         4<span className={styles.outline}>0</span>4
       </h1>
       <p className={`${styles.line} serif`}>This page drifted off the map...</p>
-      <Link href="/">
-        <Rounded className={styles.button}>
-          <p>Back home</p>
-        </Rounded>
-      </Link>
+      <Rounded href="/" className={styles.button}>
+        Back home
+      </Rounded>
     </main>
   );
 }

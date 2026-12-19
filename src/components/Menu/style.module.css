@@ -111,3 +111,8 @@
     display: none;
   }
 }
+
+.nav a,
+.footerLinks a {
+  display: inline-block;
+}
