@@ -7,7 +7,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--dark);
+  background-color: #e95b14;
   z-index: 99;
 }
 
@@ -16,12 +16,12 @@
   top: 0;
   width: 100%;
   height: calc(100% + 300px);
-  fill: var(--dark);
+  fill: #e95b14;
 }
 
 .introduction p {
   display: flex;
-  color: var(--white);
+  color: #100e0b;
   font-size: clamp(28px, 8vw, 42px);
   align-items: center;
   position: absolute;
@@ -32,7 +32,7 @@
   display: block;
   width: 10px;
   height: 10px;
-  background-color: var(--white);
+  background-color: #100e0b;
   border-radius: 50%;
   margin-right: 10px;
 }

@@ -1,33 +1,25 @@
-import Link from "next/link";
 import Magnetic from "@/components/Magnetic";
-import { SITE_NAME, LOCATION } from "@/data/site";
+import Link from "next/link";
+import { LOCATION, SITE_NAME } from "@/data/site";
 import styles from "./style.module.css";
+
 export default function Landing() {
   return (
     <section className={styles.landing}>
-      <p className={styles.location}>Based in {LOCATION}</p>
-      <h1>
-        {SITE_NAME}
-        <span>
-          Full-stack engineer
-          <br />
-          building with <em className="serif">AI.</em>
-        </span>
-      </h1>
-      <p className={styles.summary}>
-        I build products with React, Node.js and LLMs, from the interface to the
-        agents and APIs behind it.
-      </p>
-      <div className={styles.actions}>
-        <Magnetic>
-          <Link href="/work/">
-            View selected work <span aria-hidden="true">↗</span>
-          </Link>
-        </Magnetic>
-        <Magnetic>
-          <Link href="/contact/">Contact me</Link>
-        </Magnetic>
+      <h1 className={styles.name}>{SITE_NAME}</h1>
+      <div className={styles.studio} aria-hidden="true">
+        <div className={styles.portrait} />
       </div>
+      <div className={styles.caption}>
+        <p>Full-stack engineer<br />building with AI.</p>
+        <span>{LOCATION}</span>
+      </div>
+      <Magnetic><Link className={styles.work} href="/work/">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
+          <path d="M3 3L43 43M10 43H43V10" />
+        </svg>
+        <span>Explore work</span>
+      </Link></Magnetic>
     </section>
   );
 }
