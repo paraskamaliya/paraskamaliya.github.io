@@ -15,12 +15,12 @@
   height: calc(100vh + 600px);
   left: 0;
   top: -300px;
-  fill: var(--dark);
+  fill: #e95b14;
   pointer-events: none;
 }
 
 .background {
-  background-color: var(--dark);
+  background-color: #e95b14;
 }
 
 .route {
@@ -28,7 +28,7 @@
   left: 50%;
   top: 47.5%;
   transform: translateX(-50%);
-  color: var(--white);
+  color: #100e0b;
   font-size: clamp(28px, 6vw, 46px);
   z-index: 51;
   display: flex;
@@ -39,7 +39,7 @@
   content: "";
   width: 10px;
   height: 10px;
-  background-color: var(--white);
+  background-color: #100e0b;
   border-radius: 50%;
   margin-right: 14px;
   display: inline-block;

@@ -190,3 +190,13 @@
   .home + .burgerWrapper { top: 16px; right: 3vw; }
   .home + .burgerWrapper .burger { width: 56px; height: 56px; }
 }
+
+.nav a[aria-current]::before {
+  content: "";
+  display: inline-block;
+  width: .63em;
+  height: .63em;
+  background: #e45b16;
+  margin-right: .3em;
+  border-radius: 50%;
+}

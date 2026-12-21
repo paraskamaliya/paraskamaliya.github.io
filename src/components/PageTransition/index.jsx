@@ -86,7 +86,7 @@ export default function PageTransition({ children }) {
   return (
     <MotionConfig reducedMotion="user">
       <div key={pathname} className={styles.page}>
-        {showCurve && <Curve label={routes[pathname] ?? ""} />}
+        {showCurve && <Curve label={routes[pathname.replace(/\/$/, "") || "/"] ?? ""} />}
         {children}
       </div>
     </MotionConfig>

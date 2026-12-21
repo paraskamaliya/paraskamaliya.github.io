@@ -10,7 +10,7 @@ import { FIRST_NAME, LAST_NAME } from "@/data/site";
 import styles from "./style.module.css";
 
 export default function Header() {
-  const home = usePathname() === "/";
+  const path = usePathname().replace(/\/$/, "");
   const [isActive, setIsActive] = useState(false);
   const [showBurger, setShowBurger] = useState(false);
   const [isMac, setIsMac] = useState(false);
@@ -35,17 +35,11 @@ export default function Header() {
 
   return (
     <>
-      <header className={home ? styles.home : styles.header}>
+      <header className={styles.home}>
         <Magnetic>
           <Link href="/" className={styles.logo}>
             <p className={styles.copyright}>©</p>
-            {home ? <span>{FIRST_NAME} {LAST_NAME}</span> : (
-              <div className={styles.name}>
-                <p className={styles.codeBy}>Code by</p>
-                <p className={styles.firstName}>{FIRST_NAME}</p>
-                <p className={styles.lastName}>{LAST_NAME}</p>
-              </div>
-            )}
+            <span>{FIRST_NAME} {LAST_NAME}</span>
           </Link>
         </Magnetic>
         <nav className={styles.nav}>
@@ -56,7 +50,7 @@ export default function Header() {
           ].map(([label, href]) => (
             <Magnetic key={href}>
               <div className={styles.el}>
-                <Link href={href}>{label}</Link>
+                <Link href={href} aria-current={path === href ? "page" : undefined}>{label}</Link>
                 <div className={styles.indicator}></div>
               </div>
             </Magnetic>
