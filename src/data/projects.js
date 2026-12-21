@@ -1,17 +1,77 @@
-// Placeholder projects — swap name/location/src/href with real content later.
-// category: "design" | "development" | "both" (drives the Work page filters)
+// Employment details are taken from the existing About page. Do not invent outcomes or screenshots.
 const projects = [
-  { name: "Nova Studio", location: "Spain", services: "Interaction & Development", year: 2024, category: "development", src: "/images/project-1.svg", color: "#000000" },
-  { name: "The Harbour", location: "Bali, Indonesia", services: "Design & Development", year: 2024, category: "both", src: "/images/project-2.svg", color: "#8C8C8C" },
-  { name: "Monolith™", location: "United Kingdom", services: "Design & Development", year: 2023, category: "both", src: "/images/project-3.svg", color: "#EFE8D3" },
-  { name: "Papaya", location: "The Netherlands", services: "Design & Development", year: 2023, category: "both", src: "/images/project-4.svg", color: "#706D63" },
-  { name: "Northwind", location: "Hong Kong", services: "Design & Development", year: 2023, category: "both", src: "/images/project-5.svg", color: "#4E4E5A" },
-  { name: "Halcyon", location: "The Netherlands", services: "Design & Development", year: 2023, category: "both", src: "/images/project-6.svg", color: "#88A28D" },
-  { name: "Fieldnotes", location: "The Netherlands", services: "Design & Development", year: 2022, category: "both", src: "/images/project-7.svg", color: "#D7CDBF" },
-  { name: "Orbit Goals", location: "Curaçao", services: "Interaction & Development", year: 2022, category: "development", src: "/images/project-8.svg", color: "#304145" },
-  { name: "Atlas", location: "United States", services: "Interaction & Development", year: 2021, category: "development", src: "/images/project-9.svg", color: "#B8B0A6" },
-  { name: "One:Zero", location: "The Netherlands", services: "Interaction & Development", year: 2021, category: "development", src: "/images/project-10.svg", color: "#5A4A42" },
-  { name: "Verve Hardy", location: "Australia", services: "Design & Development", year: 2020, category: "both", src: "/images/project-11.svg", color: "#2F3E46" },
+  {
+    slug: "greta",
+    name: "Greta",
+    type: "Employment · Quest Labs",
+    year: "2025–present",
+    services: "AI app builder",
+    stack: ["React", "Node.js", "LLMs"],
+    summary:
+      "Agent backend, live in-browser previews and the deployment pipeline.",
+    context:
+      "Greta is an AI app builder. The work brings together a product interface, agents that plan and call tools, and a path from generated code to a live application.",
+    contribution:
+      "My work spans the agent backend, live in-browser previews and the deployment pipeline.",
+    details: [
+      [
+        "Agent backend",
+        "Multi-model agent pipelines and tool calling with Claude, OpenAI and Gemini.",
+      ],
+      [
+        "Live previews",
+        "In-browser code editors and previews using Monaco and WebContainers.",
+      ],
+      [
+        "Deployment",
+        "Connecting the app-building workflow to one-click deploys.",
+      ],
+    ],
+    note: "This overview describes my contribution at Quest Labs. Product screenshots and measured outcomes are not published here.",
+  },
+  {
+    slug: "quest-sdk",
+    name: "Quest SDKs",
+    type: "Employment · Quest Labs",
+    year: "2024",
+    services: "React and core SDKs",
+    stack: ["React", "SDKs"],
+    summary: "React and core SDK work for Quest’s engagement platform.",
+    context:
+      "Quest’s engagement platform provides the product context for this work. I joined Quest Labs as an engineer in 2024.",
+    contribution: "I built React and core SDKs for the engagement platform.",
+    details: [
+      ["React SDK", "Work on the React SDK for the engagement platform."],
+      ["Core SDKs", "Work on the core SDKs underlying those integrations."],
+    ],
+    note: "This overview is limited to the role described in my experience. Implementation details and measured outcomes are not published here.",
+  },
+  {
+    slug: "portfolio",
+    name: "Personal portfolio",
+    type: "Personal project",
+    year: "2026",
+    services: "Interface and development",
+    stack: ["Next.js", "React", "CSS Modules"],
+    summary:
+      "A static portfolio built with Next.js and published on GitHub Pages.",
+    context:
+      "A place to explain my engineering experience, present selected work and make it easy to get in touch.",
+    contribution:
+      "The site brings together a responsive interface, project overviews and a keyboard command palette.",
+    details: [
+      ["Static delivery", "Next.js exports static pages for GitHub Pages."],
+      [
+        "Interaction",
+        "React, Framer Motion, GSAP and Lenis power the interface.",
+      ],
+      [
+        "Navigation",
+        "A command palette provides shortcuts to pages and contact links.",
+      ],
+    ],
+    source: "https://github.com/paraskamaliya/paraskamaliya.github.io",
+    note: "The source repository is public. No private employment code is included.",
+  },
 ];
-
 export default projects;

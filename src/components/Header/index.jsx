@@ -20,7 +20,8 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => setShowBurger(window.scrollY > window.innerHeight * 0.9);
+    const onScroll = () =>
+      setShowBurger(window.scrollY > window.innerHeight * 0.9);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -74,11 +75,14 @@ export default function Header() {
       >
         <Magnetic>
           <button
-            aria-label="Menu"
+            aria-label={isActive ? "Close menu" : "Menu"}
+            aria-expanded={isActive}
             className={styles.burger}
             onClick={() => setIsActive(!isActive)}
           >
-            <div className={`${styles.bounds} ${isActive ? styles.burgerActive : ""}`}></div>
+            <div
+              className={`${styles.bounds} ${isActive ? styles.burgerActive : ""}`}
+            ></div>
           </button>
         </Magnetic>
       </motion.div>

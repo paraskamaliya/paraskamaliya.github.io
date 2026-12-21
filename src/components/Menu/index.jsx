@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Magnetic from "@/components/Magnetic";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import { SOCIALS } from "@/data/site";
@@ -16,13 +17,22 @@ const navItems = [
 const menuSlide = {
   initial: { x: "calc(100% + 100px)" },
   enter: { x: "0", transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] } },
-  exit: { x: "calc(100% + 100px)", transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] } },
+  exit: {
+    x: "calc(100% + 100px)",
+    transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] },
+  },
 };
 
 const slide = {
   initial: { x: 80 },
-  enter: (i) => ({ x: 0, transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1], delay: 0.05 * i } }),
-  exit: (i) => ({ x: 80, transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1], delay: 0.05 * i } }),
+  enter: (i) => ({
+    x: 0,
+    transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1], delay: 0.05 * i },
+  }),
+  exit: (i) => ({
+    x: 80,
+    transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1], delay: 0.05 * i },
+  }),
 };
 
 function Curve() {
@@ -34,13 +44,26 @@ function Curve() {
 
   const curve = {
     initial: { d: initialPath },
-    enter: { d: targetPath, transition: { duration: 1, ease: [0.76, 0, 0.24, 1] } },
-    exit: { d: initialPath, transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] } },
+    enter: {
+      d: targetPath,
+      transition: { duration: 1, ease: [0.76, 0, 0.24, 1] },
+    },
+    exit: {
+      d: initialPath,
+      transition: { duration: 0.8, ease: [0.76, 0, 0.24, 1] },
+    },
   };
 
   return (
     <svg className={styles.svgCurve}>
-      {height > 0 && <motion.path variants={curve} initial="initial" animate="enter" exit="exit" />}
+      {height > 0 && (
+        <motion.path
+          variants={curve}
+          initial="initial"
+          animate="enter"
+          exit="exit"
+        />
+      )}
     </svg>
   );
 }
@@ -50,7 +73,13 @@ export default function Menu({ closeMenu }) {
   const [selected, setSelected] = useState(pathname);
 
   return (
-    <motion.div variants={menuSlide} initial="initial" animate="enter" exit="exit" className={styles.menu}>
+    <motion.div
+      variants={menuSlide}
+      initial="initial"
+      animate="enter"
+      exit="exit"
+      className={styles.menu}
+    >
       <div className={styles.body}>
         <div className={styles.nav}>
           <div className={styles.header}>
@@ -73,9 +102,11 @@ export default function Menu({ closeMenu }) {
                 animate={{ scale: selected === data.href ? 1 : 0 }}
                 transition={{ duration: 0.2 }}
               ></motion.div>
-              <Link href={data.href} onClick={closeMenu}>
-                {data.title}
-              </Link>
+              <Magnetic>
+                <Link href={data.href} onClick={closeMenu}>
+                  {data.title}
+                </Link>
+              </Magnetic>
             </motion.div>
           ))}
         </div>
@@ -83,9 +114,11 @@ export default function Menu({ closeMenu }) {
           <p className={styles.footerHeader}>Socials</p>
           <div className={styles.footerLinks}>
             {SOCIALS.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noreferrer">
-                {s.label}
-              </a>
+              <Magnetic key={s.label}>
+                <a href={s.href} target="_blank" rel="noreferrer">
+                  {s.label}
+                </a>
+              </Magnetic>
             ))}
           </div>
         </div>

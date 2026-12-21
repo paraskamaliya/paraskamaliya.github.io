@@ -76,17 +76,10 @@ function Curve({ label }) {
 
 export default function PageTransition({ children }) {
   const pathname = usePathname();
-  const [isFirstLoad, setIsFirstLoad] = useState(true);
-
-  useEffect(() => setIsFirstLoad(false), []);
-
-  // On first load of "/", the Preloader owns the intro — skip the curve there.
-  const showCurve = !(isFirstLoad && pathname === "/");
-
   return (
     <MotionConfig reducedMotion="user">
       <div key={pathname} className={styles.page}>
-        {showCurve && <Curve label={routes[pathname.replace(/\/$/, "") || "/"] ?? ""} />}
+        {pathname !== "/" && <Curve label={routes[pathname.replace(/\/$/, "") || "/"] ?? "Work"} />}
         {children}
       </div>
     </MotionConfig>
