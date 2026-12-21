@@ -12,7 +12,7 @@ import styles from "./style.module.css";
 export default function Header() {
   const path = usePathname().replace(/\/$/, "");
   const [isActive, setIsActive] = useState(false);
-  const [showBurger, setShowBurger] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [isMac, setIsMac] = useState(false);
 
   useEffect(() => {
@@ -20,9 +20,13 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    const onScroll = () =>
-      setShowBurger(window.scrollY > window.innerHeight * 0.9);
-    onScroll();
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = Math.max(0, window.scrollY);
+      if (y > 90 && Math.abs(y - last) < 6) return;
+      setHidden(y > 90 && y > last);
+      last = y;
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -36,7 +40,7 @@ export default function Header() {
 
   return (
     <>
-      <header className={styles.home}>
+      <header className={styles.home} data-hidden={hidden && !isActive}>
         <Magnetic>
           <Link href="/" className={styles.logo}>
             <p className={styles.copyright}>©</p>
@@ -66,11 +70,12 @@ export default function Header() {
             </button>
           </Magnetic>
         </nav>
+        <ThemeButton />
       </header>
 
       <motion.div
         className={styles.burgerWrapper}
-        animate={{ scale: showBurger || isActive ? 1 : 0 }}
+        animate={{ scale: hidden || isActive ? 1 : 0 }}
         transition={{ duration: 0.25, ease: "easeOut" }}
       >
         <Magnetic>
@@ -92,4 +97,20 @@ export default function Header() {
       </AnimatePresence>
     </>
   );
+}
+
+function ThemeButton() {
+  const [dark, setDark] = useState(false);
+  useEffect(() => setDark(document.documentElement.dataset.theme === 'dark'), []);
+  function toggle() {
+    const theme = dark ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    setDark(!dark);
+    try { localStorage.setItem('theme', theme); } catch {}
+  }
+  return <button className={styles.theme} onClick={toggle} aria-label="Dark mode" aria-pressed={dark} title="Toggle theme">
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <circle cx="12" cy="12" r="9"/><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18Z"/>
+    </svg>
+  </button>;
 }

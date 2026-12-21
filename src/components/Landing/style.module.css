@@ -6,8 +6,8 @@
   overflow: hidden;
   min-height: clamp(480px, 86svh, 900px);
   padding: var(--bar) 3vw 0;
-  background: #fcf1df;
-  color: #0c0b09;
+  background: var(--paper);
+  color: var(--ink);
 }
 
 .name {
@@ -145,7 +145,7 @@
 
 .work:hover svg, .work:focus-visible svg {
   transform: translate(.15em, .08em);
-  color: #b13a00;
+  color: var(--rust);
 }
 
 @media (max-aspect-ratio: 6/5), (max-width: 768px) and (orientation: portrait) {
@@ -179,3 +179,7 @@
 @media (max-width: 768px) and (orientation: landscape) {
   .landing { --bar: 88px; }
 }
+
+.studio { transition: translate .35s ease-out; animation: settle .72s ease-out; }
+.name { animation: settle .46s ease-out; }
+@keyframes settle { from { opacity:0; transform:translateY(12px); } }

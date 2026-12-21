@@ -94,3 +94,8 @@ button:focus-visible {
     --px: 24px;
   }
 }
+
+:root { --paper:#fcf1df; --ink:#0c0b09; --rust:#a63607; --rule:#cfc2ae; scroll-padding-top:90px; scroll-behavior:auto; }
+:root[data-theme=dark] { --paper:#191916; --ink:#fff3de; --rust:#ff955e; --rule:#56544d; --gray:#bcb5aa; --border:#56544d; color-scheme:dark; }
+body { background:var(--paper); color:var(--ink); }
+@media(prefers-reduced-motion:reduce){ *,*::before,*::after { transition:none!important; } }

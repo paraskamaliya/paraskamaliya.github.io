@@ -6,6 +6,9 @@ import styles from "./style.module.css";
 
 const routes = {
   "/": "Home",
+  "/work/greta": "Greta",
+  "/work/quest-sdk": "Quest SDKs",
+  "/work/portfolio": "Portfolio",
   "/work": "Work",
   "/about": "About",
   "/contact": "Contact",

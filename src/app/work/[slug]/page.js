@@ -12,6 +12,7 @@ export function generateMetadata({ params }) {
   return {
     title: p ? p.name + " · Work" : "Project not found",
     description: p?.summary,
+    alternates: {canonical: "/work/"+params.slug+"/"},
   };
 }
 export default function Project({ params }) {

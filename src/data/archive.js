@@ -2,6 +2,7 @@
 export default [
   {
     "slug": "tutorai",
+    "stack": ["TypeScript","JavaScript","HTML","CSS"],
     "title": "Tutor AI",
     "kind": "Interview practice",
     "detail": "Practice a mock interview and get feedback on your answers.",
@@ -10,6 +11,7 @@ export default [
   },
   {
     "slug": "askquestions",
+    "stack": ["JavaScript","HTML","CSS"],
     "title": "AskQuestions",
     "kind": "Community Q&A",
     "detail": "Post questions, explore topics and share answers with other members.",
@@ -18,6 +20,7 @@ export default [
   },
   {
     "slug": "artsphere",
+    "stack": ["JavaScript","HTML","CSS"],
     "title": "ArtSphere",
     "kind": "Art community",
     "detail": "Artists can publish and edit their work, browse the gallery and comment on other artists’ pieces.",
@@ -26,6 +29,7 @@ export default [
   },
   {
     "slug": "eplant",
+    "stack": ["JavaScript","HTML","CSS"],
     "title": "E-Plant",
     "kind": "Plant store",
     "detail": "Shoppers can browse plants and revisit recently viewed items. A separate admin interface manages the store.",
@@ -34,6 +38,7 @@ export default [
   },
   {
     "slug": "connect",
+    "stack": ["JavaScript","HTML","CSS"],
     "title": "Connect",
     "kind": "Campus dashboard",
     "detail": "Students, managers and administrators have dedicated dashboards for announcements and discussions.",
@@ -41,6 +46,7 @@ export default [
   },
   {
     "slug": "bookmyseat",
+    "stack": ["JavaScript"],
     "title": "Book My Seat",
     "kind": "Movie tickets",
     "detail": "Choose a movie and check seat availability in real time before booking.",
@@ -49,6 +55,7 @@ export default [
   },
   {
     "slug": "techschool",
+    "stack": ["HTML","CSS"],
     "title": "Tech School",
     "kind": "Education website",
     "detail": "One of my first web projects, a static site for exploring information about a tech school.",

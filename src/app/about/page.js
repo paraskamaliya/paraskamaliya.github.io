@@ -2,6 +2,8 @@
 import { Experience, Footer, Heading } from "../Swiss";
 import s from "../swiss.module.css";
 
+export const metadata = {title: "About | Paras Kamaliya", description: "Full-stack AI engineering experience at Quest Labs, selected tools and a downloadable CV.",alternates:{canonical:"/about/"}};
+
 export default function About() {
   return <main className={s.page}>
     <Heading>About me</Heading>
@@ -12,7 +14,7 @@ export default function About() {
         <h2>Hi, I’m Paras.</h2>
         <p>I’m a full-stack engineer building AI tools at Quest Labs.</p>
         <p>I work on everything from the interface to the deployment pipeline.</p>
-        <a className={s.link} href={RESUME_URL || `mailto:${EMAIL}?subject=CV%20request`}>
+        <a className={s.link} download href={RESUME_URL || `mailto:${EMAIL}?subject=CV%20request`}>
           {RESUME_URL ? "Download CV ↓" : "Request CV ↗"}
         </a>
       </div>

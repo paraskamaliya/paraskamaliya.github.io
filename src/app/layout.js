@@ -5,7 +5,7 @@ import Header from "@/components/Header";
 import PageTransition from "@/components/PageTransition";
 import CursorDot from "@/components/CursorDot";
 import CommandPalette from "@/components/CommandPalette";
-import { SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION } from "@/data/site";
+import { SOCIALS, SITE_URL, SITE_NAME, SITE_TITLE, SITE_DESCRIPTION } from "@/data/site";
 
 const font = localFont({
   src: "./fonts/Switzer-Variable.woff2",
@@ -31,8 +31,6 @@ export const metadata = {
     url: SITE_URL,
     siteName: SITE_NAME,
     type: "website",
-    // Static PNG (GitHub Pages can't run Next's image route). Made from the old
-    // opengraph-image.js design; replace public/og-image.png to change it.
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `${SITE_NAME} — Full-Stack Engineer · AI` }],
   },
   twitter: {
@@ -45,8 +43,13 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{__html: "try{document.documentElement.dataset.theme=localStorage.getItem('theme')==='dark'?'dark':'light'}catch{}"}} /></head>
       <body className={`${font.className} ${serif.variable}`}>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({
+          "@context":"https://schema.org","@type":"Person",name:SITE_NAME,url:SITE_URL,
+          jobTitle:"Full-stack engineer",sameAs:SOCIALS.map(item=>item.href)
+        })}} />
         <SmoothScroll />
         <CursorDot />
         <Header />

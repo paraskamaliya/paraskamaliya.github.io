@@ -16,7 +16,7 @@ export const TIME_ZONE_LABEL = "IST";
 export const GITHUB_USERNAME = "paraskamaliya";
 export const EMAIL = "paraskamaliya5@gmail.com";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/paraskamaliya/";
-export const RESUME_URL = ""; // TODO: e.g. "/resume.pdf" after adding the file to /public (hidden while empty)
+export const RESUME_URL = "/Paras-Kamaliya.pdf";
 
 export const SOCIALS = [
   { label: "GitHub", href: `https://github.com/${GITHUB_USERNAME}` },

@@ -2,7 +2,9 @@
 import { SOCIALS } from "@/data/site";
 import s from "./swiss.module.css";
 
-import projects from "@/data/archive";
+import studies from "@/data/projects";
+import ui from "./studio.module.css";
+import {Pipeline, Console, Calendar} from "./Studio";
 
 export function Heading({ children }) {
   return <h1 className={s.title}>{children}
@@ -22,53 +24,43 @@ export function Footer() {
 export function Experience() {
   return <section className={s.section}>
     <h2>Experience</h2>
-    <div className={s.row}><strong>Quest Labs</strong><span>Full-stack engineering</span></div>
+    <ol className={ui.timeline}>
+      {studies.slice(0,2).map(p=><li key={p.slug}>
+        <span className={s.accent}>{p.year}</span>
+        <div><Link href={"/work/"+p.slug+"/"}>Quest Labs · {p.name} ↗</Link><p>{p.summary}</p></div>
+      </li>)}
+    </ol>
   </section>;
 }
 
-function Art({ project }) {
-  return <div className={s.frame}><div className={s[project.slug]} role="img" aria-label={project.title + " screenshot"} /></div>;
-}
-
-export function Showcase() {
-  return projects.map((p, i) => <article id={p.slug} className={s.project} key={p.title}>
-    <Art project={p} />
-    <div>
-      <span className={s.accent}>0{i + 1} /</span>
-      <h2>{p.title}</h2>
-      <p>{p.kind}</p>
-      <details>
-        <summary><span>View project</span><span>Close</span></summary>
-        <p>{p.detail}</p>
-        <div className={s.links}>
-          {p.demo && <a href={p.demo} target="_blank" rel="noreferrer">Live demo ↗</a>}
-          <a href={p.repo} target="_blank" rel="noreferrer">GitHub ↗</a>
-        </div>
-      </details>
-    </div>
-  </article>);
+export function Featured({all=false}) {
+  return <div className={ui.cards}>
+    {studies.slice(0,all?3:2).map((p,i)=>
+      <Link key={p.slug} href={"/work/"+p.slug+"/"}>
+        <small>0{i+1} / {p.stack.join(" · ")}</small>
+        <strong>{p.name} ↗</strong><p>{p.summary}</p>
+      </Link>)}
+  </div>;
 }
 
 export function HomeSections() {
   return <div className={s.paper}>
     <section className={s.split}>
       <span className={s.accent}>01 / Intro</span>
-      <div><h2>I build AI tools that take ideas from prompt to production.</h2>
+      <div><h2>I build AI agents, browser-based editors and the pipelines that deploy what you create.</h2>
         <Link href="/about" className={s.link}>About me ↗</Link>
       </div>
     </section>
     <section className={s.section}>
       <h2>Selected work</h2>
-      <div className={s.gallery}>
-        {projects.slice(0, 2).map(p => <Link href={"/work/#" + p.slug} key={p.title}>
-          <Art project={p} />{p.title} ↗
-        </Link>)}
-      </div>
+      <Featured />
       <Link href="/work" className={s.link}>All projects ↗</Link>
     </section>
+    <Pipeline />
     <Experience />
     <div className={s.line}><h2>Expertise</h2>React / Node.js / AI agents</div>
-    <div className={s.line}><h2>Experiments</h2><a className={s.link} href={SOCIALS[0].href}>Explore GitHub ↗</a></div>
+    <Console />
+    <Calendar />
     <Footer />
   </div>;
 }
