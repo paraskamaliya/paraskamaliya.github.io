@@ -1,39 +1,39 @@
 ﻿.paper, .page {
   --ink: #0c0b09;
   --orange: #e95b14;
-  --gap: clamp(32px, 4.6vw, 94px);
+  --gap: clamp(24px, 2.8vw, 44px);
   color: var(--ink);
   background: #fcf1df;
   padding: 0 3vw;
-  font-size: clamp(19px, 2.45vw, 54px);
-  letter-spacing: -.04em;
+  font-size: clamp(17px, 1.45vw, 22px);
+  letter-spacing: -.022em;
   font-weight: 480;
-  line-height: 1.12;
+  line-height: 1.4;
 }
 .page { min-height: 100svh; display: flex; flex-direction: column; padding-top: clamp(66px, 4.4vw, 98px); }
 .paper h2, .page h2, .title, .workTitle, .talk {
-  font-size: 5.9vw;
+  font-size: clamp(32px, 3.6vw, 56px);
   font-weight: 640;
   letter-spacing: -.063em;
-  line-height: .99;
+  line-height: 1.05;
 }
 .title, .workTitle {
-  font-size: 18vw;
+  font-size: clamp(48px, 8vw, 112px);
   border-top: 1px solid;
-  padding: 3vw 0;
+  padding: clamp(20px, 2vw, 32px) 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
 }
 .title svg { width: .79em; color: var(--orange); }
-.workTitle { font-size: 14.3vw; padding-bottom: 1vw; }
+.workTitle { font-size: min(8vw, 112px); padding-bottom: 1vw; }
 .accent {
   color: #b03f08;
   text-transform: uppercase;
-  font-size: clamp(16px, 1.85vw, 44px);
+  font-size: clamp(14px, 1.1vw, 17px);
   font-weight: 570;
 }
-.page > .accent { display: block; margin: 0 0 3vw; }
+.page > .accent { display: block; margin: 0 0 1.5vw; }
 .section, .split, .project, .bio, .contact, .line {
   padding: var(--gap) 0;
   border-top: 1px solid;
@@ -55,8 +55,8 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.6vw;
-  margin-top: 3vw;
-  font-size: 3vw;
+  margin-top: min(2vw, 32px);
+  font-size: clamp(22px, 2vw, 30px);
   font-weight: 590;
 }
 .frame { overflow: hidden; }
@@ -106,7 +106,7 @@
 .project, .bio { align-items: center; }
 .project:nth-of-type(odd) { grid-template-columns: 2fr 1fr; }
 .project:nth-of-type(even) .frame { order: 1; }
-.project h2 { margin-top: .22em; font-size: 3.85vw; overflow-wrap: anywhere; }
+.project h2 { margin-top: .22em; font-size: clamp(28px, 2.8vw, 44px); overflow-wrap: anywhere; }
 .project p, .bio p { margin-top: .9em; }
 .project summary { cursor: pointer; list-style: none; }
 .project summary::-webkit-details-marker { display: none; }
@@ -114,19 +114,19 @@
 .project details[open] span:last-child { display: inline; }
 .project summary::after { content: " +"; }
 .project details[open] summary::after { content: " −"; }
-.project details p { font-size: .78em; line-height: 1.35; letter-spacing: -.02em; }
+.project details p { font-size: max(16px, .82em); line-height: 1.35; letter-spacing: -.02em; }
 .bio { grid-template-columns: 1.2fr 1fr; }
-.bio h2 { margin-top: .34em; font-size: 7.8vw; }
+.bio h2 { margin-top: .34em; font-size: clamp(36px, 4vw, 64px); }
 .photo {
   aspect-ratio: .87;
   background: url("/images/portrait.jpg") 52% 12% / 180% auto;
   filter: grayscale(1) contrast(1.1);
 }
 .contact { grid-template-columns: 2fr 3fr; gap: 6vw; }
-.contact h2 { font-size: 4.3vw; margin-bottom: .34em; }
+.contact h2 { font-size: clamp(26px, 2.4vw, 36px); margin-bottom: .34em; }
 .contact h2:not(:first-child) { margin-top: 1em; }
 .contact aside a { display: table; }
-.contact aside a:first-of-type { margin-top: 0; font-size: .83em; }
+.contact aside a:first-of-type { margin-top: 0; font-size: max(16px, .88em); }
 .contact label, .contact input, .contact textarea, .contact small { display: block; }
 .contact label { margin-bottom: 1.25em; }
 .contact label span { margin-right: 1em; color: #b03f08; }
@@ -146,38 +146,38 @@
 .contact button {
   margin-top: .5em;
   width: 100%;
-  font-size: 3.8vw;
+  font-size: clamp(22px, 2vw, 30px);
   padding: .55em;
   letter-spacing: -.05em;
   font-weight: 600;
 }
 .contact button:hover { background: var(--ink); color: #fcf1df; }
-.footer, .bottom { margin: var(--gap) -3vw 0; padding: 3vw; font-size: clamp(17px, 1.9vw, 44px); }
+.footer, .bottom { margin: var(--gap) -3vw 0; padding: 3vw; font-size: clamp(16px, 1.2vw, 19px); }
 .bottom { margin-top: auto; }
 .bottom button { font: inherit; letter-spacing: inherit; }
-.talk { font-size: 11vw; display: block; margin-bottom: .25em; width: fit-content; }
+.talk { font-size: min(6vw, 84px); display: block; margin-bottom: .25em; width: fit-content; }
 .footer a + a { margin-right: 2em; }
 .footer a:hover, .bottom button:hover { text-decoration: underline; }
 @media (max-width: 768px) {
   .page { padding-top: 88px; }
-  .title, .workTitle { padding: 6vw 0; }
+  .title, .workTitle { font-size: min(12vw, 60px); padding: 20px 0; }
   .split, .project, .project:nth-of-type(odd), .bio, .contact, .gallery {
     grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
+    gap: 18px;
   }
-  .page h2, .paper h2 { font-size: 9vw; }
-  .row { font-size: 4.4vw; }
+  .page h2, .paper h2 { font-size: min(7.7vw, 36px); }
+  .row { font-size: clamp(16px, 4.4vw, 19px); }
   .line { align-items: start; flex-direction: column; }
-  .gallery { font-size: 6vw; margin-top: 24px; }
+  .gallery { font-size: min(5.5vw, 24px); margin-top: 24px; }
   .project:nth-of-type(even) .frame { order: initial; }
   .project summary, .link { margin-top: 1em; }
   .project details p { font-size: 17px; }
 
   .photo { aspect-ratio: 1.06; }
   .contact form { border-top: 1px solid; padding-top: 26px; }
-  .contact button { font-size: 7.5vw; }
+  .contact button { font-size: 22px; }
   .contact aside a:first-of-type { font-size: 1em; }
   .footer, .bottom { padding-block: 26px; }
-  .bottom { font-size: 4vw; }
-  .talk { font-size: 15vw; }
+  .bottom { font-size: clamp(14px, 4vw, 17px); }
+  .talk { font-size: min(11vw, 58px); }
 }
