@@ -64,17 +64,35 @@
 
 .gallery a:hover .frame > div { transform: scale(1.035); }
 
-/* Two editorial illustrations in the approved 887 x 1774 Work study.
-   Centre each viewport inside its photo, excluding the surrounding type. */
-.greta, .quest {
-  background-image: url("/images/work-study.png");
-  background-repeat: no-repeat;
-  background-size: 163% auto;
-  aspect-ratio: 1.34;
+.frame {
+  padding: 7% 5%;
+  background: #e85c17;
+}
+.project:nth-of-type(even) .frame, .gallery a:nth-child(even) .frame {
+  background: #24221f;
+}
+.frame > div {
+  aspect-ratio: 16/9;
+  background: center / contain no-repeat;
   transition: transform .55s ease;
 }
-.greta { background-position: 13% 25.8%; }
-.quest { background-position: 88% 63.2%; }
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
+  margin-top: 1em;
+  font-size: max(16px, .7em);
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.links a:hover { color: #ad3900; }
+.frame .tutorai { background-image: url("/images/archive/tutorai.png"); }
+.frame .askquestions { background-image: url("/images/archive/askquestions.png"); }
+.frame .artsphere { background-image: url("/images/archive/artsphere.png"); }
+.frame .eplant { background-image: url("/images/archive/eplant.png"); }
+.frame .connect { background-image: url("/images/archive/connect.png"); }
+.frame .bookmyseat { background-image: url("/images/archive/bookmyseat.png"); }
+.frame .techschool { background-image: url("/images/archive/techschool.png"); }
 .row, .line, .bottom {
   display: flex;
   align-items: center;
@@ -86,9 +104,9 @@
 .line .link { margin: 0; }
 .line:last-of-type { padding-bottom: 0; }
 .project, .bio { align-items: center; }
-.project:first-of-type { grid-template-columns: 2fr 1fr; }
+.project:nth-of-type(odd) { grid-template-columns: 2fr 1fr; }
 .project:nth-of-type(even) .frame { order: 1; }
-.project h2 { font-size: 4.3vw; }
+.project h2 { margin-top: .22em; font-size: 3.85vw; overflow-wrap: anywhere; }
 .project p, .bio p { margin-top: .9em; }
 .project summary { cursor: pointer; list-style: none; }
 .project summary::-webkit-details-marker { display: none; }
@@ -143,7 +161,7 @@
 @media (max-width: 768px) {
   .page { padding-top: 88px; }
   .title, .workTitle { padding: 6vw 0; }
-  .split, .project, .project:first-of-type, .bio, .contact, .gallery {
+  .split, .project, .project:nth-of-type(odd), .bio, .contact, .gallery {
     grid-template-columns: minmax(0, 1fr);
     gap: 24px;
   }

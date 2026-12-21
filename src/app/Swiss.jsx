@@ -2,16 +2,7 @@
 import { SOCIALS } from "@/data/site";
 import s from "./swiss.module.css";
 
-const projects = [
-  {
-    title: "Greta", kind: "AI application builder", art: s.greta,
-    detail: "I work on the agent that turns prompts into code, the live preview inside the browser and the pipeline that deploys the app.",
-  },
-  {
-    title: "Quest Labs SDKs", kind: "Developer tools", art: s.quest,
-    detail: "I built the React and core SDKs that developers use to integrate Quest’s engagement tools into their apps.",
-  },
-];
+import projects from "@/data/archive";
 
 export function Heading({ children }) {
   return <h1 className={s.title}>{children}
@@ -36,18 +27,23 @@ export function Experience() {
 }
 
 function Art({ project }) {
-  return <div className={s.frame}><div className={project.art} /></div>;
+  return <div className={s.frame}><div className={s[project.slug]} role="img" aria-label={project.title + " screenshot"} /></div>;
 }
 
 export function Showcase() {
-  return projects.map((p, i) => <article className={s.project} key={p.title}>
+  return projects.map((p, i) => <article id={p.slug} className={s.project} key={p.title}>
     <Art project={p} />
     <div>
-      <h2>0{i + 1} / {p.title}</h2>
+      <span className={s.accent}>0{i + 1} /</span>
+      <h2>{p.title}</h2>
       <p>{p.kind}</p>
       <details>
         <summary><span>View project</span><span>Close</span></summary>
         <p>{p.detail}</p>
+        <div className={s.links}>
+          {p.demo && <a href={p.demo} target="_blank" rel="noreferrer">Live demo ↗</a>}
+          <a href={p.repo} target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
       </details>
     </div>
   </article>);
@@ -64,10 +60,11 @@ export function HomeSections() {
     <section className={s.section}>
       <h2>Selected work</h2>
       <div className={s.gallery}>
-        {projects.map(p => <Link href="/work" key={p.title}>
+        {projects.slice(0, 2).map(p => <Link href={"/work/#" + p.slug} key={p.title}>
           <Art project={p} />{p.title} ↗
         </Link>)}
       </div>
+      <Link href="/work" className={s.link}>All projects ↗</Link>
     </section>
     <Experience />
     <div className={s.line}><h2>Expertise</h2>React / Node.js / AI agents</div>
