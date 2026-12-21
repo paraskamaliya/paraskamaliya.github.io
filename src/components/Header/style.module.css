@@ -183,7 +183,7 @@
   color: #0c0b09;
   mix-blend-mode: normal;
   font-weight: 540;
-  font-size: clamp(16px, 1.45vw, 28px);
+  font-size: clamp(16px, 1.2vw, 19px);
   letter-spacing: -.035em;
 }
 

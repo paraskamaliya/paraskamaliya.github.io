@@ -1,10 +1,10 @@
 .landing {
   --bar: clamp(66px, 4.4vw, 98px);
-  --hair: calc(var(--bar) + 10.3vw);
+  --hair: calc(var(--bar) + min(8vw, 120px));
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  min-height: max(100svh, calc(var(--bar) + 46vw));
+  min-height: clamp(480px, 86svh, 900px);
   padding: var(--bar) 3vw 0;
   background: #fcf1df;
   color: #0c0b09;
@@ -13,7 +13,7 @@
 .name {
   border-top: 1px solid;
   white-space: nowrap;
-  font-size: 14.45vw;
+  font-size: min(10.5vw, 156px);
   font-weight: 710;
   line-height: 1;
   letter-spacing: -.055em;
@@ -33,7 +33,7 @@
   left: 50%;
   transform: translateX(-50%);
   top: 2%;
-  width: 32vw;
+  width: min(32vw, 54svh, 540px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: #e45b16;
@@ -42,7 +42,7 @@
 .portrait {
   position: absolute;
   left: 50%;
-  width: clamp(37vw, calc((100svh - var(--hair)) * .97), 45vw);
+  width: min(47vw, max(370px, calc(86svh - var(--hair))), 700px);
   aspect-ratio: 3/4;
   transform: translate(-50%, -10.25%);
   background: url("/images/portrait.jpg") center / cover;
@@ -114,7 +114,7 @@
 .caption, .work {
   position: absolute;
   top: calc(var(--hair) + 36% - 5.6vw);
-  font-size: 3.13vw;
+  font-size: clamp(20px, 2vw, 32px);
   line-height: 1.13;
   letter-spacing: -.055em;
   font-weight: 540;
@@ -123,7 +123,7 @@
 .caption span {
   display: block;
   margin-top: 1.5vw;
-  font-size: .6em;
+  font-size: max(14px, .6em);
   letter-spacing: -.035em;
   font-weight: 450;
 }
@@ -151,16 +151,16 @@
 @media (max-aspect-ratio: 6/5), (max-width: 768px) and (orientation: portrait) {
   .landing {
     --bar: 88px;
-    --hair: calc(var(--bar) + 15vw);
-    --footer: max(120px, 24vw);
-    min-height: max(100svh, calc(var(--hair) + 84vw + var(--footer)));
+    --hair: calc(var(--bar) + 14vw);
+    --footer: clamp(100px, 22vw, 126px);
+    min-height: max(86svh, calc(var(--hair) + 78vw + var(--footer)));
     display: flex;
     flex-direction: column;
   }
-  .name { line-height: 1.38; }
+  .name { font-size: 12vw; line-height: 1.38; }
   .studio { bottom: var(--footer); overflow: hidden; }
   .studio::before { width: 73vw; top: 7%; }
-  .portrait { width: max(85vw, calc(100svh - var(--hair) - var(--footer))); }
+  .portrait { width: max(85vw, calc(86svh - var(--hair) - var(--footer))); }
   .caption, .work {
     top: auto;
     bottom: 0;
@@ -168,7 +168,7 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
-    font-size: 5.4vw;
+    font-size: clamp(16px, 4.6vw, 24px);
   }
   .caption { width: 94%; border-top: 1px solid; }
   .caption span { font-size: max(13px, .65em); }
